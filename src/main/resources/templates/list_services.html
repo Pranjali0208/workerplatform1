@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Available Services</title>
+    <style>
+        <style>
+     /* Service Container Layout */
+     .service-container {
+         display: flex;
+         flex-wrap: wrap;
+         justify-content: center;
+         gap: 20px;
+         padding: 20px;
+     }
+
+     .service-card {
+         display: flex;
+         width: 320px;
+         height: 200px;
+         border: 1px solid #ddd;
+         border-radius: 10px;
+         background: #fff;
+         box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+         overflow: hidden;
+     }
+
+     /* Image Section (Right Side) */
+     .service-image {
+         width: 40%; /* 40% width of the card */
+         background-size: cover;
+         background-position: center;
+         height: 100%; /* Ensures the image takes the full height */
+         border-left: 1px solid #ddd;
+     }
+
+     /* Information Section (Left Side) */
+     .service-info {
+         padding: 15px;
+         width: 60%; /* 60% width of the card */
+         display: flex;
+         flex-direction: column;
+         justify-content: space-between;
+     }
+
+     .service-title {
+         font-size: 18px;
+         font-weight: bold;
+         margin-bottom: 10px;
+         color: #333;
+     }
+
+     .service-description {
+         font-size: 14px;
+         color: #555;
+         margin-bottom: 10px;
+         line-height: 1.6;
+     }
+
+     .service-price {
+         color: #28a745;
+         font-size: 16px;
+         font-weight: bold;
+         margin-top: 10px;
+     }
+
+     .service-worker {
+         font-size: 14px;
+         color: #555;
+         margin-top: 5px;
+     }
+
+     .book-btn {
+         display: inline-block;
+         margin-top: 10px;
+         padding: 10px;
+         text-decoration: none;
+         border-radius: 5px;
+         color: white;
+         background-color: #007bff;
+     }
+
+     .delete-btn {
+         display: inline-block;
+         margin-top: 10px;
+         padding: 10px;
+         text-decoration: none;
+         border-radius: 5px;
+         color: white;
+         background-color: #dc3545;
+         border: none;
+         cursor: pointer;
+     }
+    </style>
+
+
+</head>
+<body>
+
+<h2 style="text-align: center;">Available Services</h2>
+
+<div class="service-container">
+    <div th:each="service : ${services}" class="service-card">
+        <!-- Image Section (on the right) -->
+        <div class="service-image" th:style="'background-image: url(' + ${service.imagePath != null ? '/uploads/' + service.imagePath : '/images/default-service.jpg'} + ')'" alt="Service Image"></div>
+
+        <!-- Info Section (on the left) -->
+        <div class="service-info">
+            <div class="service-title" th:text="${service.serviceName}"></div>
+            <div class="service-description" th:text="${service.description}"></div>
+            <div class="service-price">₹<span th:text="${service.price}"></span></div>
+            <div class="service-worker">By: <span th:text="${service.workerUsername}"></span></div>
+
+            <!-- Book Button for Customers -->
+            <a th:href="@{/services/book/{id}(id=${service.id})}" class="book-btn">Book Now</a>
+
+            <!-- Delete Button Only for the Worker Who Owns the Service -->
+            <th:block sec:authorize="hasRole('WORKER')">
+                <th:block th:if="${#authentication.name == service.workerUsername}">
+                    <form th:action="@{/services/delete/{id}(id=${service.id})}" method="post" style="display: inline;">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </th:block>
+            </th:block>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

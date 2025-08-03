@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Worker Platform</title>
+    <style>
+        /* 🔹 Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* 🔹 Page Background */
+        body {
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* 🔹 Login Box */
+        .login-container {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 380px;
+        }
+
+        h2 {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* 🔹 Error Message */
+        .error-message {
+            color: red;
+            background: rgba(255, 0, 0, 0.1);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* 🔹 Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            text-align: left;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #007bff;
+            box-shadow: 0px 0px 5px rgba(0, 123, 255, 0.5);
+            outline: none;
+        }
+
+        /* 🔹 Login Button */
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* 🔹 Register Link */
+        .register-link {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .register-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🔹 Login Form Container -->
+<div class="login-container">
+    <h2>Login</h2>
+
+    <!-- Show error message if login fails -->
+    <p class="error-message" th:if="${param.error}">Invalid username or password</p>
+
+    <form th:action="@{/perform_login}" method="post" autocomplete="off">
+        <label>Username:</label>
+        <input type="text" name="username" required autocomplete="off" onfocus="this.value=''"/>
+
+        <label>Password:</label>
+        <input type="password" name="password" required autocomplete="new-password" onfocus="this.value=''"/>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <!-- 🔹 Register Link -->
+    <p class="register-link">Don't have an account? <a href="/auth/register">Register here</a></p>
+</div>
+
+<script>
+    // Clear form fields on page load
+    window.onload = function() {
+        setTimeout(function() {
+            document.querySelector("form").reset();
+        }, 100);
+    };
+</script>
+
+</body>
+</html>

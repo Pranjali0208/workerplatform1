@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" /><style>/* General Page Styling */
+/* 🔹 Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 🔹 Page Background */
+body {
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+}
+
+/* 🔹 Admin Dashboard Container */
+.dashboard-container {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+    width: 450px;
+    text-align: center;
+}
+
+/* 🔹 Heading Styles */
+h1 {
+    color: #333;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #666;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* 🔹 Navigation Bar */
+nav {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+nav ul li {
+    display: inline-block;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    background-color: #007bff;
+    padding: 12px 18px;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+nav ul li a:hover {
+    background-color: #0056b3;
+}
+
+/* 🔹 Logout Button */
+button {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: darkred;
+}
+
+</style>
+</head>
+<body>
+<h1>Welcome, <span th:text="${username}"></span></h1>
+<h2>This is the Admin Dashboard</h2>
+
+<nav>
+    <ul>
+        <li><a href="/admin/manage-services">Manage Services</a></li>
+        <li><a href="/admin/manage-users">Manage Users</a></li>
+    </ul>
+</nav>
+
+<!-- Logout Button -->
+<form th:action="@{/logout}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    <button type="submit">Logout</button>
+</form>
+</body>
+</html>

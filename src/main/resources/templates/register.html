@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Registration</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+ * {
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Roboto', sans-serif;
+     background-color: #e3f2fd;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     height: 100vh;
+     margin: 0;
+ }
+
+ .container {
+     width: 360px;
+     background: #fff;
+     padding: 30px;
+     border-radius: 12px;
+     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+ }
+
+ h2 {
+     text-align: center;
+     color: #007bff;
+     margin-bottom: 20px;
+ }
+
+ label {
+     display: block;
+     margin-top: 12px;
+     font-weight: 600;
+     color: #333;
+ }
+
+ input,
+ select {
+     width: 100%;
+     padding: 10px;
+     margin-top: 6px;
+     border: 2px solid #007bff;
+     border-radius: 5px;
+     font-size: 15px;
+     background-color: white;
+     transition: border-color 0.3s ease, box-shadow 0.3s ease;
+ }
+
+ input:focus,
+ select:focus {
+     border-color: #0056b3;
+     box-shadow: 0 0 6px rgba(0, 91, 187, 0.5);
+     outline: none;
+ }
+
+ .btn {
+     width: 100%;
+     margin-top: 20px;
+     padding: 12px;
+     background-color: #007bff;
+     color: white;
+     border: none;
+     border-radius: 5px;
+     font-size: 17px;
+     cursor: pointer;
+     transition: background-color 0.3s ease, transform 0.2s ease;
+ }
+
+ .btn:hover {
+     background-color: #0056b3;
+     transform: translateY(-1px);
+ }
+
+ .message {
+     text-align: center;
+     margin-bottom: 15px;
+     font-weight: bold;
+     font-size: 14px;
+ }
+
+ .error {
+     color: red;
+ }
+
+ .success {
+     color: green;
+ }
+
+ /* Mobile responsiveness */
+ @media (max-width: 400px) {
+     .container {
+         width: 90%;
+         padding: 20px;
+     }
+ }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Register</h2>
+
+    <!-- Show error/success messages -->
+    <div th:if="${error}" class="message error">[[${error}]]</div>
+    <div th:if="${success}" class="message success">[[${success}]]</div>
+
+    <form th:action="@{/auth/register}" method="POST" autocomplete="off">
+        <label for="firstName">First Name:</label>
+        <input type="text" name="firstName" id="firstName" required>
+
+        <label for="lastName">Last Name:</label>
+        <input type="text" name="lastName" id="lastName" required>
+
+        <label>Username:</label>
+        <input type="text" name="username" required autocomplete="off">
+
+        <label>Password:</label>
+        <input type="password" name="password" required autocomplete="new-password">
+
+        <label>Phone:</label>
+        <input type="text" name="phone" required pattern="^[0-9]{10}$"
+               title="Phone number must be 10 digits" autocomplete="off">
+
+        <label>Address:</label>
+        <input type="text" name="address" required autocomplete="off">
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required>
+
+        <label>Role:</label>
+        <select name="role" required>
+            <option value="ROLE_WORKER">Worker</option>
+            <option value="ROLE_CUSTOMER">Customer</option>
+        </select>
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+</div>
+
+<script>
+    window.onload = function () {
+        document.querySelector("form").reset();  // Ensures fields are empty on load
+        sessionStorage.clear(); // Clears session storage to prevent autofill
+    };
+</script>
+
+</body>
+</html>

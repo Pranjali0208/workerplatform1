@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Available Services</title>
+    <style>
+        * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     font-family: 'Poppins', sans-serif;
+ }
+
+ body {
+     background-color: #f9f9f9;
+     padding: 40px 0;
+     text-align: center;
+ }
+
+ h2 {
+     color: #333;
+     margin-bottom: 30px;
+     font-size: 32px;
+     font-weight: 700;
+ }
+
+ /* Search Bar */
+ .search-container {
+     margin-bottom: 30px;
+ }
+ .search-input {
+     width: 90%;
+     max-width: 500px;
+     padding: 12px 18px;
+     border: 2px solid #ddd;
+     border-radius: 50px;
+     font-size: 16px;
+     outline: none;
+     transition: border-color 0.3s ease;
+ }
+ .search-input:focus {
+     border-color: #00b894;
+ }
+
+ /* Grid Layout */
+ .service-container {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+     gap: 30px;
+     max-width: 1200px;
+     margin: auto;
+     padding: 0 20px;
+ }
+
+ /* Service Card */
+ .service-card {
+     display: flex;
+     flex-direction: column;
+     background: #ffffff;
+     border-radius: 15px;
+     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+     overflow: hidden;
+     transition: transform 0.3s ease, box-shadow 0.3s ease;
+     text-align: left;
+     height: 100%;
+ }
+ .service-card:hover {
+     transform: translateY(-8px);
+     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+ }
+
+ /* Image */
+ .service-image {
+     width: 100%;
+     height: 200px;
+     overflow: hidden;
+     border-bottom: 1px solid #f0f0f0;
+ }
+ .service-image img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     border-radius: 10px;
+ }
+
+ /* Info Section */
+ .service-info {
+     padding: 20px;
+     flex: 1;
+ }
+ .service-title {
+     font-size: 22px;
+     font-weight: 600;
+     color: #2d3436;
+     margin-bottom: 10px;
+ }
+ .service-price {
+     font-size: 20px;
+     color: #00b894;
+     font-weight: 600;
+     margin-top: 5px;
+     margin-bottom: 15px;
+ }
+ .service-worker {
+     font-size: 16px;
+     color: #636e72;
+     margin-bottom: 8px;
+ }
+ .service-worker span {
+     font-weight: 600;
+ }
+
+ /* Buttons */
+ .btn {
+     display: inline-block;
+     padding: 12px 20px;
+     font-size: 16px;
+     font-weight: 600;
+     border: 2px solid #00b894;
+     border-radius: 50px;
+     cursor: pointer;
+     transition: all 0.3s ease;
+     text-decoration: none;
+     color: #00b894;
+     background-color: #ffffff;
+     margin-top: 15px;
+ }
+ .btn:hover {
+     background-color: #00b894;
+     color: white;
+     border-color: #00b894;
+ }
+
+ /* Hover effects */
+ .service-card:hover .btn {
+     background-color: #019875;
+     color: white;
+     border-color: #019875;
+ }
+
+ /* Responsive Styles */
+ @media (max-width: 768px) {
+     .search-input {
+         width: 80%;
+     }
+     .service-card {
+         flex-direction: column;
+     }
+     .service-image {
+         height: 180px;
+     }
+ }
+
+
+         /* Updated Button Styles */
+         .btn {
+             display: inline-block;
+             padding: 10px 15px;
+             font-size: 14px;
+             font-weight: bold;
+             border: 2px solid black;
+             border-radius: 5px;
+             cursor: pointer;
+             transition: 0.3s ease;
+             text-decoration: none;
+             color: black;
+             background-color: white;
+         }
+
+         .btn:hover {
+             background-color: #f0f0f0;
+         }
+
+    </style>
+    <script>
+        function filterServices() {
+            let input = document.getElementById("search-input").value.toLowerCase();
+            let cards = document.getElementsByClassName("service-card");
+
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByClassName("service-title")[0].innerText.toLowerCase();
+
+                if (title.includes(input)) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+<h2>Available Services</h2>
+
+<!-- Search Bar -->
+<div class="search-container">
+    <input type="text" id="search-input" class="search-input" onkeyup="filterServices()" placeholder="Search for services...">
+</div>
+
+<div class="service-container">
+    <div class="service-card" th:each="service : ${services}">
+        <div class="service-info">
+            <div class="service-title" th:text="${service.serviceName}"></div>
+            <div class="service-price">₹<span th:text="${service.price}"></span></div>
+            <div class="service-worker">By: <span th:text="${service.workerUsername}"></span></div>
+            <div class="service-worker">Contact: <span th:text="${service.workerContact}"></span></div>
+
+            <a th:if="${#authorization.expression('isAuthenticated()')}"
+               th:href="@{/services/book/{id}(id=${service.id})}"
+               class="btn">
+                Book Now
+            </a>
+
+            <a th:if="${not #authorization.expression('isAuthenticated()')}" href="/login" class="btn">
+                Login to Book
+            </a>
+        </div>
+
+        <div class="service-image">
+            <img th:src="@{'/uploads/' + ${service.imagePath}}" alt="Service Image">
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

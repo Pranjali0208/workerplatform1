@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Available Services</title>
+    <style>
+        .service-container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .service-card {
+            width: 250px;
+            margin: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+        }
+        img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .book-btn, .delete-btn {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .book-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Available Services</h2>
+
+<div class="service-container">
+    <div th:each="service : ${services}" class="service-card">
+        <img th:src="@{${service.imagePath}}" alt="Service Image">
+        <h3 th:text="${service.serviceName}"></h3>
+        <p><strong>Price:</strong> ₹<span th:text="${service.price}"></span></p>
+        <p><strong>Worker:</strong> <span th:text="${service.workerUsername}"></span></p>
+        <p><strong>Contact:</strong> <span th:text="${service.workerContact}"></span></p>
+
+        <a th:href="@{/services/book/{id}(id=${service.id})}" class="book-btn">Book Now</a>
+        <a th:href="@{/services/delete/{id}(id=${service.id})}" class="delete-btn">Delete</a>
+    </div>
+</div>
+
+</body>
+</html>

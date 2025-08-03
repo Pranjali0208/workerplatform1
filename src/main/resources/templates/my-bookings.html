@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Bookings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+
+        h2, h3 {
+            color: #343a40;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        table {
+            width: 100%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .pending { color: orange; }
+        .accepted { color: green; }
+        .completed { color: blue; }
+        .rejected { color: red; }
+
+        button.delete {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button.delete:hover {
+            background-color: #e63946;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .filter-form {
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h2>Welcome, <span th:text="${username}"></span>!</h2>
+
+<a href="/dashboard" class="btn-primary">Dashboard</a>
+
+<h3>My Bookings</h3>
+
+<!-- Booking Filter Form -->
+<form class="filter-form" action="/dashboard/bookings" method="get">
+    <label for="status">Filter by Status:</label>
+    <select name="status" id="status">
+        <option value="">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Accepted">Accepted</option>
+        <option value="Completed">Completed</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<div class="container">
+    <div style="overflow-x: auto;">
+        <table>
+            <tr>
+                <th>Service</th>
+                <th>Worker</th>
+                <th>Status</th>
+                <th>Price</th>
+                <th>Booking Date</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="booking : ${bookings}">
+                <td th:text="${booking.service.serviceName}"></td>
+                <td th:text="${booking.workerUsername}"></td>
+                <td>
+                    <span th:text="${booking.status}"
+                          th:class="${'status ' + (booking.status == 'Pending' ? 'pending' :
+                                                  booking.status == 'Accepted' ? 'accepted' :
+                                                  booking.status == 'Completed' ? 'completed' : 'rejected')}">
+                    </span>
+                </td>
+                <td>₹<span th:text="${booking.service.price}"></span></td>
+                <td th:text="${#dates.format(booking.bookingDate, 'dd-MM-yyyy HH:mm')}"></td>
+                <td>
+                    <form th:if="${booking.status != 'Completed' and booking.status != 'Rejected'}"
+                          th:action="@{'/dashboard/bookings/cancel/' + ${booking.id}}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" class="delete">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<h3>Total Price: ₹<span th:text="${bookings != null and not #lists.isEmpty(bookings) ? #aggregates.sum(bookings.![service.price]) : 0}"></span>
+</h3>
+
+</body>
+</html>

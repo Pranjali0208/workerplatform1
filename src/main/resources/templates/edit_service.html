@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Service</title>
+</head>
+<body>
+<h2>Edit Service</h2>
+<form th:action="@{/services/update}" method="post" th:object="${service}" enctype="multipart/form-data">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Service Name:</label>
+    <input type="text" th:field="*{serviceName}" required />
+
+    <label>Description:</label>
+    <textarea th:field="*{description}" required></textarea>
+
+    <label>Price:</label>
+    <input type="number" th:field="*{price}" required />
+
+    <label>Upload Image:</label>
+    <input type="file" name="imageFile"/>
+
+    <button type="submit">Update Service</button>
+</form>
+</body>
+</html>

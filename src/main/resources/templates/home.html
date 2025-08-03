@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Worker Platform</title>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: #333;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #007bff;
+        }
+
+        .banner {
+            width: 100%;
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('/uploads/banner1.jfif') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            margin-top: 70px;
+            position: relative;
+        }
+
+        .banner h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+        }
+
+        .banner p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+        }
+
+        .banner a.button {
+            background-color: #00c853;
+            color: white;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .banner a.button:hover {
+            background-color: #00b140;
+        }
+
+        #service-templates {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .template-box {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .template-box:hover {
+            transform: scale(1.05);
+        }
+
+        .template-box img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .template-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        .template-description {
+            font-size: 16px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        button {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 1.1em;
+        }
+
+        /* Testimonials */
+        #testimonials {
+            background: #f9f9f9;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+      #why-us {
+    background-color: #f5f5f5;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+#why-us h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+#why-us .reason {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 25px 20px;
+    margin: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 280px;
+    flex: 1 1 280px;
+}
+
+#why-us .reason:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+#why-us .reason h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #00c853;
+    font-weight: 600;
+}
+
+#why-us .reason p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/about-us">About Us</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/login" th:if="${not #authorization.expression('isAuthenticated()')}">Login</a>
+    <a href="/auth/register" th:if="${not #authorization.expression('isAuthenticated()')}">Register</a>
+    <!--<a href="/profile" th:if="${#authorization.expression('isAuthenticated()')}">Profile</a>-->
+    <a href="/dashboard" th:if="${#authorization.expression('hasAuthority(''ROLE_CUSTOMER'')')}">Customer Dashboard</a>
+    <a href="/worker-dashboard" th:if="${#authorization.expression('hasRole(''WORKER'')')}">Worker Dashboard</a>
+    <a href="/admin-dashboard" th:if="${#authorization.expression('hasRole(''ADMIN'')')}">Admin Dashboard</a>
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <button type="submit">Logout</button>
+    </form>
+</div>
+
+<div class="banner">
+    <h1>Level Up Your Service Experience</h1>
+    <p>Find skilled professionals for all your home and repair needs. Book verified workers with a single click!</p>
+    <a href="/services" class="button">Get Started</a>
+</div>
+
+<!-- Services -->
+<section id="service-templates">
+    <div id="template-1" class="template-box" data-aos="fade-up"></div>
+    <div id="template-2" class="template-box" data-aos="fade-up" data-aos-delay="100"></div>
+    <div id="template-3" class="template-box" data-aos="fade-up" data-aos-delay="200"></div>
+    <div id="template-4" class="template-box" data-aos="fade-up" data-aos-delay="300"></div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-box" style="max-width: 800px; margin: auto;">
+        <p id="testimonial-text" style="font-size: 1.2rem; font-style: italic;">"Fantastic service! The electrician was on time and fixed everything quickly."</p>
+        <p id="testimonial-author" style="margin-top: 15px; font-weight: bold;">– Priya Sharma</p>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section id="why-us">
+    <h2>Why Choose Worker Platform?</h2>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 30px;">
+        <div class="reason">
+            <h3>✅ Verified Workers</h3>
+            <p>Every professional is background-checked and skilled in their trade.</p>
+        </div>
+        <div class="reason">
+            <h3>📞 24/7 Support</h3>
+            <p>Get assistance whenever you need it — we're just a call away.</p>
+        </div>
+        <div class="reason">
+            <h3>💸 Transparent Pricing</h3>
+            <p>No surprises. You always know what you're paying for.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Service Data -->
+<script type="application/json" id="service-data" th:inline="text">
+    [
+        {"name": "Beautician", "image": "/uploads/beautician.jpg", "description": "Expert beautician at home."},
+        {"name": "Electrician", "image": "/uploads/electrician.jpg", "description": "Experienced electrician services."},
+        {"name": "Plumber", "image": "/uploads/plumber.jpg", "description": "Reliable plumbing services."},
+        {"name": "Painter", "image": "/uploads/painter.jpg", "description": "Expert painting services."},
+        {"name": "Carpenter", "image": "/uploads/carpenter.jpg", "description": "Skilled carpentry and repairs."},
+        {"name": "Mechanic", "image": "/uploads/mechanic.jpg", "description": "Efficient vehicle repairs."}
+    ]
+</script>
+
+<!-- Scripts -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const serviceData = JSON.parse(document.getElementById("service-data").textContent);
+
+        function loadRandomTemplates() {
+            let shuffled = serviceData.sort(() => 0.5 - Math.random());
+            let selected = shuffled.slice(0, 4);
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`template-${i + 1}`).innerHTML = `
+                    <img src="${selected[i].image}" alt="${selected[i].name}">
+                    <div class="template-title">${selected[i].name}</div>
+                    <div class="template-description">${selected[i].description}</div>
+                `;
+            }
+        }
+
+        loadRandomTemplates();
+        setInterval(loadRandomTemplates, 4000);
+    });
+
+    // Testimonial Slider
+    const testimonials = [
+        { text: "Fantastic service! The electrician was on time and fixed everything quickly.", author: "– Priya Sharma" },
+        { text: "The beautician was super professional and kind. Loved the experience!", author: "– siddhi" },
+        { text: "Easy to book and reliable workers. Highly recommended.", author: "– testuser" },
+        { text: "The plumber fixed our leak in no time. Affordable and quick.", author: "– Suresh Patel" }
+    ];
+    let index = 0;
+
+    function nextTestimonial() {
+        index = (index + 1) % testimonials.length;
+        document.getElementById("testimonial-text").textContent = testimonials[index].text;
+        document.getElementById("testimonial-author").textContent = testimonials[index].author;
+    }
+
+    setInterval(nextTestimonial, 5000);
+</script>
+
+<!-- AOS Animation -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+
+</body>
+</html>

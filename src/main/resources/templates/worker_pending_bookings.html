@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Pending Bookings</title>
+</head>
+<body>
+<h2>Pending Booking Requests</h2>
+<table border="1">
+    <tr>
+        <th>Customer</th>
+        <th>Service</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="booking : ${pendingBookings}">
+        <td th:text="${booking.customerName}"></td>
+        <td th:text="${booking.workerService.serviceName}"></td>
+        <td th:text="${booking.customerPhone}"></td>
+        <td th:text="${booking.customerAddress}"></td>
+        <td th:text="${booking.status}"></td>
+        <td>
+            <form th:action="@{/bookings/worker/respond}" method="post">
+                <input type="hidden" name="bookingId" th:value="${booking.id}">
+                <button type="submit" name="action" value="accept">Accept</button>
+                <button type="submit" name="action" value="reject">Reject</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

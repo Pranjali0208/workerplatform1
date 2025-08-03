@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+    <style>
+        /* 🌐 Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* 📦 Dashboard Container */
+        .container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 900px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        /* 🏷️ Headings */
+        h1 {
+            font-size: 2.2rem;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        /* 🔗 Dashboard Links */
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px 10px 20px 0;
+            background-color: #4CAF50;
+            color: white;
+            font-weight: 500;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        a:hover {
+            background-color: #43a047;
+        }
+
+        /* 🔔 Notifications Section */
+        .notifications {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fdfdfd;
+            border-left: 5px solid #4CAF50;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); /* Changed to use rgba for better shadow */
+        }
+        .notifications ul {
+            list-style: none;
+            padding: 0;
+        }
+        .notifications li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+        .notifications li:last-child {
+            border-bottom: none;
+        }
+        .notification-content {
+            font-size: 1rem;
+            color: #555;
+            flex-grow: 1; /* Allow content to take available space */
+            margin-right: 10px; /* Space between content and date/button */
+        }
+        .notification-date {
+            font-size: 0.85rem;
+            color: #888;
+            white-space: nowrap; /* Prevent date from wrapping */
+            margin-left: auto; /* Push date/button to the right */
+        }
+
+        /* 🚪 Logout & Notification Button */
+        button {
+            background-color: #e53935;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-left: 10px; /* Space from other elements */
+        }
+        button:hover {
+            background-color: #c62828;
+        }
+        .notifications form {
+            margin: 0;
+            display: inline-block; /* Keep forms in line */
+        }
+        .mark-read-button {
+            background-color: #28a745; /* Green for mark read */
+        }
+        .mark-read-button:hover {
+            background-color: #218838;
+        }
+        .mark-all-read-button {
+             background-color: #007bff; /* Blue for mark all read */
+             margin-top: 15px;
+        }
+        .mark-all-read-button:hover {
+            background-color: #0056b3;
+        }
+
+
+        /* 📱 Responsive Behavior */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1, h2 {
+                font-size: 1.5rem;
+            }
+            .notifications li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .notification-content,
+            .notification-date,
+            .notifications form button {
+                margin: 0; /* Reset margin for flex column */
+                width: 100%; /* Take full width */
+                text-align: left; /* Align text left */
+            }
+             .notification-date {
+                text-align: right; /* Push date to right on small screens */
+            }
+        }
+
+        /* 🎬 Simple Fade-In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome, <span th:text="${#authentication.name}"></span></h1>
+
+    <div th:if="${#authorization.expression('hasRole(''ROLE_CUSTOMER'')')}">
+        <h2>Your Customer Dashboard</h2>
+        <a href="/services">Browse Services</a>
+        <a href="/my-bookings">My Bookings</a> <div class="notifications">
+        <h3>Notifications</h3>
+        <ul th:if="${not #lists.isEmpty(unreadNotifications)}">
+            <li th:each="notification : ${unreadNotifications}">
+                <span class="notification-content" th:text="${notification.message}"></span>
+                <span class="notification-date" th:text="${#temporals.format(notification.createdAt, 'dd MMM yyyy HH:mm')}"></span>
+                <form th:action="@{/dashboard/notifications/markAsRead/{id}(id=${notification.id})}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button type="submit" class="mark-read-button">Mark as Read</button>
+                </form>
+            </li>
+        </ul>
+        <p th:if="${#lists.isEmpty(unreadNotifications)}">No new notifications.</p>
+
+        <div th:if="${not #lists.isEmpty(unreadNotifications)}" style="text-align: right; margin-top: 15px;">
+            <form th:action="@{/dashboard/notifications/markAllAsRead}" method="post" style="display: inline-block;">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit" class="mark-all-read-button">Mark All as Read</button>
+            </form>
+        </div>
+    </div>
+
+    </div>
+
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <button type="submit">Logout</button>
+    </form>
+</div>
+
+</body>
+</html>

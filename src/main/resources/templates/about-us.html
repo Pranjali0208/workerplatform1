@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Worker Platform</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Changed font */
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5; /* Lighter background */
+            line-height: 1.6; /* Improved readability */
+            color: #333; /* Darker text for better contrast */
+        }
+
+        header {
+            background: #2c3e50; /* Darker header background */
+            color: white;
+            padding: 15px 0; /* Increased padding */
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Added subtle shadow */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em; /* Larger heading */
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px; /* Increased margin */
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease; /* Smooth hover effect */
+        }
+
+        nav a:hover {
+            color: #ecf0f1; /* Lighter color on hover */
+        }
+
+        .about {
+            max-width: 850px; /* Slightly wider content area */
+            margin: 40px auto; /* Increased margin */
+            padding: 30px; /* Increased padding */
+            background: white;
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* More pronounced shadow */
+        }
+
+        .about h2 {
+            color: #2c3e50; /* Matching header color */
+            border-bottom: 2px solid #3498db; /* Blue underline */
+            padding-bottom: 10px;
+            margin-top: 30px;
+            font-size: 1.8em;
+        }
+
+        .about h2:first-of-type {
+            margin-top: 0; /* No top margin for the first h2 */
+        }
+
+        .about p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .about ul {
+            list-style: none; /* Remove default bullet points */
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .about ul li {
+            background: #eaf7fc; /* Light blue background for list items */
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-left: 4px solid #3498db; /* Blue left border */
+            border-radius: 4px;
+            font-size: 1.05em;
+            display: flex; /* Align content nicely */
+            align-items: center;
+        }
+
+        .about ul li::before {
+            content: '✅'; /* Green checkmark emoji */
+            margin-right: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px; /* Increased padding */
+            background: #2c3e50; /* Matching header background */
+            color: white;
+            margin-top: 40px; /* Increased top margin */
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>About Us</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/services">Services</a>
+        <a href="/contact">Contact</a>
+        <a href="/login" th:if="${not #authorization.expression('isAuthenticated()')}">Login</a>
+    </nav>
+</header>
+
+<section class="about">
+    <h2>Who We Are</h2>
+    <p>Welcome to Worker Platform, a place where customers can connect with skilled workers for various services. We are dedicated to building a trusted community where quality work meets genuine need, ensuring satisfaction for both our service providers and clients.</p>
+
+    <h2>Our Mission</h2>
+    <p>Our goal is to bridge the gap between service providers and customers by offering a seamless booking experience. We strive to empower workers with opportunities and provide customers with reliable, efficient, and high-quality services right at their fingertips.</p>
+
+    <h2>Why Choose Us?</h2>
+    <ul>
+        <li>Verified and skilled workers</li>
+        <li>Easy booking process</li>
+        <li>Secure and reliable services</li>
+        <li>Transparent pricing with no hidden fees</li>
+    </ul>
+</section>
+
+<footer>
+    <p>&copy; 2025 Worker Platform. All rights reserved.</p>
+</footer>
+</body>
+</html>
